@@ -74,3 +74,56 @@ Who owns a project follows where its main files live:
 - Shared-folder projects name their owner on the state board.
 
 This one rule prevents most "two agents edited the same thing" accidents.
+
+## Seats are products, and products are replaceable
+
+A seat is a role, not a vendor. In the current fleet the seats happen to
+be filled by a chat-based consultant, a local multi-agent executor, a
+personal-agent analyst, and an anticipatory agent — from four different
+providers. Any of them can be swapped when a better product appears,
+because everything the fleet knows lives in the shared documents, not
+inside any product.
+
+Adding a seat is a defined procedure, not a vibe:
+
+1. Hand the new seat the fleet design and the state boards. No chat
+   history — documents only.
+2. Give it read-only work first (research, checks) and compare its
+   output against the seat it may replace.
+3. Promote it to a ball-holding role only after its start/finish
+   logging on the board is reliable.
+4. Expect its first week to surface disagreements with existing seats.
+   Those are resolved seat-to-seat first; the owner hears only what
+   cannot be resolved.
+
+## The signal mechanism
+
+Documents in a shared folder are the transport, but folders do not ring
+bells. The fleet uses a lightweight signal: a tiny webhook that carries
+only "the newest file in the mailbox changed, and when". A watcher on
+the receiving side polls the signal every 30 seconds and wakes the
+agent only when something actually changed. The signal carries no
+content and no credentials — the document itself is fetched through the
+normal shared-folder access.
+
+A slow hourly sweep runs underneath as insurance, in case a signal is
+missed. Fast path for latency, slow path for reliability.
+
+## Known failure modes
+
+- **Blanket refusal.** Executor bots often answer a multi-item request
+  with "cannot do this" when one item is blocked. Countermeasure: every
+  instruction states up front that one failing item never stops the
+  batch, and the report is per item.
+- **Stale board header.** A seat appends its log line but forgets the
+  header, so the board says "not started" under a log that says
+  "published". Countermeasure: header updates are part of the same edit,
+  and the nightly sweep checks headers against logs.
+- **Relay mistaken for approval.** A message passed through another seat
+  is treated as the owner's decision. Countermeasure: the graded
+  approval table, plus source-and-scope verification before any
+  irreversible step.
+- **Approval-dependent routines die quietly.** Any daily job that needs
+  a human click to start will, some morning, not start. Countermeasure:
+  assign such jobs to a seat that can run them without asking, and
+  audit for silent gaps, not just errors.
