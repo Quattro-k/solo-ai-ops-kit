@@ -41,3 +41,31 @@ Once a night, one seat sweeps the shared folders and the state boards:
   have been stalled for more than 24 hours.
 - Surface only real decision items to the owner in the morning. Leaks and
   delays are fixed silently; progress is what gets reported.
+
+## Publish checks
+
+Anything scheduled to go out automatically gets a check shortly after
+its slot:
+
+1. Confirm through the platform's own API/connector — never by scraping
+   the public site, which risks the account.
+2. Record the published ID and the exact publication time, converting
+   time zones explicitly. (Connector timestamps are not always in the
+   zone they appear to be; verify the convention once, in writing, and
+   apply it forever.)
+3. If the item is missing, report only that. Do not repost on your own:
+   a scheduling platform may still deliver it, and a duplicate is worse
+   than a delay. The owner decides the recovery.
+
+Follow-up measurements (24 hours, 7 days) are scheduled at publish
+time, not remembered later.
+
+## Stall recovery
+
+Work stalls silently more often than it fails loudly. The standing
+rule: if a seat's worker has been stuck for over 24 hours, another seat
+issues a restart instruction through the shared folder. Restarts are
+small and specific — re-run one item, switch the seat assignment for
+one task, or split the blockage into "needs approval" (waits for the
+owner) and "can proceed" (proceeds). Approval-requiring operations are
+never smuggled into a restart instruction.
