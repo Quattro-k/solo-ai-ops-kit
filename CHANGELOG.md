@@ -2,6 +2,8 @@
 
 ## 2026-12-07
 
+- Added `templates/per-item-delegation.md`: a delegation format that
+  keeps a batch moving one item at a time when individual items fail.
 - Added `docs/use-cases.md`: four worked scenarios (listing-watch
   pipeline, multi-seat content production, cross-seat fact-checking,
   quota-aware scheduling) and a roadmap.
