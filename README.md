@@ -50,7 +50,7 @@ Concrete end-to-end scenarios are in `docs/use-cases.md`.
   multi-seat content pipeline, cross-seat fact-checking, quota-aware
   scheduling.
 - `templates/` — copy-paste templates for the state board, work
-  handovers, and usage snapshots, plus filled examples.
+  handovers, per-item delegation, and usage snapshots, plus filled examples.
 - `tools/yupack-split/` — a small real CLI that finds the cheapest way to
   split a shipment into Japan Post Yu-Pack boxes.
 
