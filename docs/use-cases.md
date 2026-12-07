@@ -106,8 +106,6 @@ schedule, by a seat that can actually read the meters.
 
 - A worked example of the nightly sweep's checklist, as a runnable
   script rather than prose.
-- A template for per-item delegation instructions (the format that keeps
-  a batch moving when individual items fail).
 - A second small tool from daily operations, documented the same way as
   `tools/yupack-split`.
 - Notes on adding a new seat to an existing fleet: what to hand it,
