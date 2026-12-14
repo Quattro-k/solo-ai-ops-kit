@@ -53,6 +53,9 @@ Concrete end-to-end scenarios are in `docs/use-cases.md`.
   handovers, per-item delegation, and usage snapshots, plus filled examples.
 - `tools/yupack-split/` — a small real CLI that finds the cheapest way to
   split a shipment into Japan Post Yu-Pack boxes.
+- `tools/nightly-sweep/` — the nightly sweep as a runnable, read-only
+  script: mailbox pickup by modification time, stale board headers,
+  stall detection.
 
 ## Status
 

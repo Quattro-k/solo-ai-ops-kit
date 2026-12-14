@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14
+
+- Added `tools/nightly-sweep/`: the nightly sweep checklist as a
+  runnable, read-only script — mailbox pickup by modification time,
+  stale state-board header detection, and stall flagging past 24
+  hours, with tests. (Roadmap item from `docs/use-cases.md`.)
+
 ## 2026-12-07
 
 - Added `templates/per-item-delegation.md`: a delegation format that
