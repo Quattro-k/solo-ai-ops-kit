@@ -104,8 +104,6 @@ schedule, by a seat that can actually read the meters.
 
 ## Roadmap
 
-- A worked example of the nightly sweep's checklist, as a runnable
-  script rather than prose.
 - A second small tool from daily operations, documented the same way as
   `tools/yupack-split`.
 - Notes on adding a new seat to an existing fleet: what to hand it,
